@@ -1,0 +1,38 @@
+experiment_name: scan_length_t5_small_stability_hidden_cosine
+output_dir: outputs
+save_dir: outputs/scan_length_t5_small_stability_hidden_cosine
+seed: 42
+
+dataset_name: scan
+split_name: length
+validation_size: 0.1
+id_test_size: 0.1
+
+model_name: google-t5/t5-small
+max_input_length: 64
+max_target_length: 128
+generation_max_length: 128
+generation_max_new_tokens: null
+generation_do_sample: false
+generation_early_stopping: false
+num_beams: 1
+use_stability_loss: true
+stability_loss_type: hidden_cosine
+lambda_stability: 0.02
+stability_temperature: 1.0
+stability_symmetric: true
+stability_pooling: mean
+stability_pairing_strategy: exact_target_match_then_repeat
+output_hidden_states: false
+output_attentions: false
+debug_prediction_count: 5
+
+batch_size: 8
+eval_batch_size: 4
+learning_rate: 0.0005
+num_train_epochs: 10
+weight_decay: 0.01
+warmup_ratio: 0.06
+eval_every_epoch: true
+logging_steps: 25
+save_total_limit: 2

@@ -1,0 +1,35 @@
+experiment_name: scan_length_smoke_test
+output_dir: results
+save_dir: results/scan_length_smoke_test
+seed: 42
+
+dataset_name: scan
+split_name: length
+validation_size: 0.1
+id_test_size: 0.1
+max_train_examples: 128
+max_validation_examples: 32
+max_test_id_examples: 32
+max_test_ood_examples: 64
+
+model_name: google/t5-efficient-tiny
+max_input_length: 64
+max_target_length: 128
+generation_max_length: 128
+generation_max_new_tokens: null
+generation_do_sample: false
+generation_early_stopping: false
+num_beams: 1
+output_hidden_states: false
+output_attentions: false
+debug_prediction_count: 5
+
+batch_size: 8
+eval_batch_size: 4
+learning_rate: 0.0005
+num_train_epochs: 1
+weight_decay: 0.01
+warmup_ratio: 0.0
+eval_every_epoch: true
+logging_steps: 5
+save_total_limit: 1
